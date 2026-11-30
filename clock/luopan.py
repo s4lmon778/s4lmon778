@@ -353,44 +353,57 @@ def _floor(w: float, h: float, pal: dict = FLOOR_DARK) -> str:
     )
 
 
-# Three chunky pixel-art toads, side view, facing right: round bodies, big glossy eyes,
-# lighter bellies. The sprites are built in layers from shapes in toad_sprites.py.
-from toad_sprites import PALETTES as TOAD_PALETTES, SPOTS as TOAD_SPOTS, build as _toad_rows  # noqa: E402
+# Three hand-drawn frogs, side view, facing right, cut out of the drawing into
+# assets/frogs/ by frog_cutout.py. Each one breathes while it sits, crouches before a
+# hop, stretches out in the air, tips forward to land and squashes on touchdown.
+# The brown toad also puffs out its striped throat now and then.
 
-TOAD_PIXEL = 1.6      # canvas units per sprite pixel
-TOADS = [("olive", 11), ("brown", 23), ("rust", 37)]  # name, seed for its hopping habits
-
-
-def _sprite(rows: list[str], pal: dict[str, str]) -> str:
-    """Pixel rows as crisp rects (runs merged), centred on x = 0 with the feet on y = 0."""
-    width = max(len(r) for r in rows)
-    p = TOAD_PIXEL
-    x0, y0 = -width * p / 2, -len(rows) * p
-    out = []
-    for y, row in enumerate(rows):
-        x = 0
-        while x < len(row):
-            ch = row[x]
-            run = 1
-            while x + run < len(row) and row[x + run] == ch:
-                run += 1
-            if ch != ".":
-                out.append(f'<rect x="{x0 + x * p:.2f}" y="{y0 + y * p:.2f}" width="{run * p + .05:.2f}" height="{p + .05:.2f}" fill="{pal[ch]}"/>')
-            x += run
-    return f'<g shape-rendering="crispEdges">{"".join(out)}</g>'
+FROG_DIR = ASSETS / "frogs"
+FROG_SCALE = 0.175    # canvas units per pixel of the cut-outs in assets/frogs
+FROG_EMBED = 0.5      # the cut-outs are embedded at half size: still ~2x on a retina screen
+TOADS = [("green", 11), ("brown", 23), ("tan", 37)]  # name, seed for its hopping habits
+BREATH = {"green": 2.9, "brown": 3.4, "tan": 2.5}    # seconds per breath
+# brown toad's throat, in cut-out pixels: the outline of the striped sac, and the point
+# near the mouth corner it swells out from
+THROAT = [(300, 34), (308, 40), (306, 110), (298, 140), (284, 163), (258, 179), (231, 175),
+          (221, 150), (225, 129), (241, 97), (261, 58), (281, 42)]
+THROAT_ANCHOR = (252, 66)
+CROAK_EVERY = 7.0     # seconds between the brown toad's double croaks
 
 
-def _toad_art(name: str) -> tuple[str, str]:
-    pal, spots = TOAD_PALETTES[name], TOAD_SPOTS[name]
-    return _sprite(_toad_rows("sit", spots), pal), _sprite(_toad_rows("leap", spots), pal)
+def _frog_image(name: str) -> tuple[str, float, float]:
+    """The cut-out as a PNG data URI, with its size in canvas units."""
+    import io
+    from PIL import Image
+    im = Image.open(FROG_DIR / f"{name}.png")
+    w, h = im.size
+    small = im.resize((round(w * FROG_EMBED), round(h * FROG_EMBED)), Image.LANCZOS)
+    buf = io.BytesIO()
+    small.save(buf, "PNG", optimize=True)
+    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode(), w * FROG_SCALE, h * FROG_SCALE
+
+
+def _frog_art(name: str) -> str:
+    """The frog centred on x = 0 with its feet on y = 0; the brown toad gets a throat layer."""
+    uri, w, h = _frog_image(name)
+    x0, y0 = -w / 2, -h
+    art = f'<image id="fr-{name}" x="{x0:.2f}" y="{y0:.2f}" width="{w:.2f}" height="{h:.2f}" href="{uri}"/>'
+    if name == "brown":
+        pts = " ".join(f"{x0 + x * FROG_SCALE:.2f},{y0 + y * FROG_SCALE:.2f}" for x, y in THROAT)
+        ax, ay = x0 + THROAT_ANCHOR[0] * FROG_SCALE, y0 + THROAT_ANCHOR[1] * FROG_SCALE
+        art += (f'<clipPath id="fr-throat"><polygon points="{pts}"/></clipPath>'
+                f'<g class="fr-croak" style="transform-origin:{ax:.2f}px {ay:.2f}px">'
+                f'<use href="#fr-{name}" clip-path="url(#fr-throat)"/></g>')
+    return art
 
 
 def _toad_track(seed: int, left: float, right: float):
-    """A random but repeatable round trip: hop lengths, pauses, airtime and height all vary."""
+    """A random but repeatable round trip: hop lengths, pauses, airtime and height all vary.
+    Also returns each hop as (take-off time, airtime) for the crouch-stretch-land poses."""
     from random import Random
     rng = Random(seed)
-    pace = rng.uniform(.8, 1.25)          # this toad's overall speed
-    xs, ys, face, pose = [], [], [], []
+    pace = rng.uniform(.8, 1.25)          # this frog's overall speed
+    xs, ys, face, hops = [], [], [], []
     clock, x = 0.0, left
     for d in (1, -1):
         face.append((clock, d))
@@ -400,47 +413,84 @@ def _toad_track(seed: int, left: float, right: float):
             rest = rng.choice([rng.uniform(.4, 1.1), rng.uniform(1.1, 2.6), rng.uniform(2.6, 5.5)])
             air = (.38 + dist / 300) / pace
             height = rng.uniform(44, 82) * (.6 + dist / 300)
-            xs.append((clock, x)); ys.append((clock, 0, "rest")); pose.append((clock, 0))
+            xs.append((clock, x)); ys.append((clock, 0, "rest"))
             clock += rest
-            xs.append((clock, x)); ys.append((clock, 0, "up")); pose.append((clock, 1))
+            xs.append((clock, x)); ys.append((clock, 0, "up"))
             ys.append((clock + air / 2, -height, "down"))
+            hops.append((clock, air))
             clock += air
             x += d * dist
-        xs.append((clock, x)); ys.append((clock, 0, "rest")); pose.append((clock, 0))
+        xs.append((clock, x)); ys.append((clock, 0, "rest"))
         clock += rng.uniform(1.5, 4.5)    # sit a while at the end before turning round
-    return clock, xs, ys, face, pose, rng.uniform(0, clock)
+    return clock, xs, ys, face, hops, rng.uniform(0, clock)
+
+
+SIT = "none"
+CROUCH = "scale(1.07,.86)"
+LAUNCH = "rotate(-16deg) scale(1.1,.93)"
+APEX = "rotate(-3deg) scale(1.05,.97)"
+DIVE = "rotate(11deg) scale(1.03,.98)"
+SQUASH = "scale(1.08,.88)"
+
+
+def _pose_frames(hops: list[tuple[float, float]], period: float) -> str:
+    """Crouch just before take-off, stretch out rising, tip nose-down falling, squash on landing."""
+    frames = [(0.0, SIT)]
+    for t0, air in hops:
+        land = t0 + air
+        frames += [(t0 - .2, SIT), (t0 - .04, CROUCH), (t0 + .08, LAUNCH), (t0 + air / 2, APEX),
+                   (land - .06, DIVE), (land + .03, SQUASH), (land + .2, SIT)]
+    frames.append((period, SIT))
+    out, last = [], -1.0
+    for s, v in frames:
+        s = min(max(s, last + .001), period)
+        out.append(f"{s / period * 100:.4f}%{{transform:{v}}}")
+        last = s
+    return "".join(out)
 
 
 def _toads(t: datetime, w: float, ground: float) -> tuple[str, str]:
-    """Markup and CSS for the three toads hopping along the floor, each in step with real time."""
+    """Markup and CSS for the three frogs hopping along the floor, each in step with real time."""
     left, right = 50.0, w - 50.0
     ease = {"up": "cubic-bezier(.2,.62,.42,1)", "down": "cubic-bezier(.58,0,.8,.38)", "rest": "linear"}
     css, markup = [], []
     for name, seed in TOADS:
-        # each toad turns round at its own spots, so they never pile up at the ends
-        period, xs, ys, face, pose, phase = _toad_track(seed, left + (seed % 5) * 14, right - (seed % 7) * 11)
+        # each frog turns round at its own spots, so they never pile up at the ends
+        period, xs, ys, face, hops, phase = _toad_track(seed, left + (seed % 5) * 14, right - (seed % 7) * 11)
         pct = lambda s: f"{s / period * 100:.4f}%"
         k = f"td-{name}"
         css.append(
             f"@keyframes {k}-x{{{''.join(f'{pct(s)}{{transform:translateX({v:.1f}px)}}' for s, v in xs)}100%{{transform:translateX({left:.1f}px)}}}}"
             f"@keyframes {k}-y{{{''.join(f'{pct(s)}{{transform:translateY({v:.1f}px);animation-timing-function:{ease[e]}}}' for s, v, e in ys)}100%{{transform:translateY(0)}}}}"
             f"@keyframes {k}-f{{{''.join(f'{pct(s)}{{transform:scaleX({v})}}' for s, v in face)}100%{{transform:scaleX(1)}}}}"
-            f"@keyframes {k}-l{{{''.join(f'{pct(s)}{{opacity:{v}}}' for s, v in pose)}100%{{opacity:0}}}}"
-            f"@keyframes {k}-s{{{''.join(f'{pct(s)}{{opacity:{1 - v}}}' for s, v in pose)}100%{{opacity:1}}}}"
+            f"@keyframes {k}-p{{{_pose_frames(hops, period)}}}"
+            f"@keyframes {k}-b{{50%{{transform:scale(1.012,1.04)}}}}"
         )
-        common = f"{period:.3f}s infinite;animation-delay:{-((t.timestamp() + phase) % period):.3f}s"
+        delay = -((t.timestamp() + phase) % period)
+        common = f"{period:.3f}s infinite;animation-delay:{delay:.3f}s"
+        breath = BREATH[name]
         css.append(
             f".{k}-x{{animation:{k}-x linear {common}}}.{k}-y{{animation:{k}-y {common}}}"
             f".{k}-f{{transform-box:view-box;transform-origin:0 0;animation:{k}-f step-end {common}}}"
-            f".{k}-l{{animation:{k}-l step-end {common}}}.{k}-s{{animation:{k}-s step-end {common}}}"
+            f".{k}-p{{transform-box:view-box;transform-origin:0 0;animation:{k}-p ease-in-out {common}}}"
+            f".{k}-b{{transform-box:view-box;transform-origin:0 0;animation:{k}-b {breath}s ease-in-out infinite;"
+            f"animation-delay:{-((t.timestamp() + seed) % breath):.3f}s}}"
         )
-        sit, leap = _toad_art(name)
         rest_x = left + (right - left) * (seed % 7) / 7      # where it sits if motion is turned off
         markup.append(
             f'<g transform="translate(0 {ground})"><g class="{k}-x" style="transform:translateX({rest_x:.1f}px)">'
-            f'<g class="{k}-y"><g class="{k}-f"><g class="{k}-s">{sit}</g><g class="{k}-l" opacity="0">{leap}</g></g></g></g></g>'
+            f'<g class="{k}-y"><g class="{k}-f"><g class="{k}-p"><g class="{k}-b">{_frog_art(name)}</g></g></g></g></g></g>'
         )
-    names = ",".join(f".td-{n}-{p}" for n, *_ in TOADS for p in "xyfls")
+    # the brown toad's throat swells twice in quick succession, then rests
+    c = CROAK_EVERY
+    puff = lambda s: f"{s / c * 100:.3f}%"
+    css.append(
+        f"@keyframes fr-croak{{0%,{puff(.05)}{{transform:scale(1)}}{puff(.3)}{{transform:scale(1.12)}}{puff(.55)}{{transform:scale(1)}}"
+        f"{puff(.8)}{{transform:scale(1.14)}}{puff(1.1)},100%{{transform:scale(1)}}}}"
+        f".fr-croak{{transform-box:view-box;animation:fr-croak {c}s ease-in-out infinite;"
+        f"animation-delay:{-(t.timestamp() % c):.3f}s}}"
+    )
+    names = ",".join(f".td-{n}-{p}" for n, *_ in TOADS for p in "xyfpb") + ",.fr-croak"
     css.append(f"@media (prefers-reduced-motion:reduce){{{names}{{animation:none}}}}")
     return "".join(markup), "".join(css)
 
@@ -800,8 +850,10 @@ def _code_version() -> str:
     import hashlib
     here = Path(__file__).resolve().parent
     digest = hashlib.sha1()
-    for name in ("luopan.py", "toad_sprites.py", "toolbox.py"):
+    for name in ("luopan.py", "toolbox.py"):
         digest.update((here / name).read_bytes().replace(b"\r\n", b"\n"))
+    for png in sorted(FROG_DIR.glob("*.png")):     # the frogs are drawn into the floor tiles
+        digest.update(png.read_bytes())
     return digest.hexdigest()[:8]
 
 
