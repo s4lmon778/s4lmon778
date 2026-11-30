@@ -360,7 +360,6 @@ def _floor(w: float, h: float, pal: dict = FLOOR_DARK) -> str:
 
 FROG_DIR = ASSETS / "frogs"
 FROG_SCALE = 0.175    # canvas units per pixel of the cut-outs in assets/frogs
-FROG_EMBED = 0.5      # the cut-outs are embedded at half size: still ~2x on a retina screen
 TOADS = [("green", 11), ("brown", 23), ("tan", 37)]  # name, seed for its hopping habits
 BREATH = {"green": 2.9, "brown": 3.4, "tan": 2.5}    # seconds per breath
 # brown toad's throat, in cut-out pixels: the outline of the striped sac, and the point
@@ -372,15 +371,12 @@ CROAK_EVERY = 7.0     # seconds between the brown toad's double croaks
 
 
 def _frog_image(name: str) -> tuple[str, float, float]:
-    """The cut-out as a PNG data URI, with its size in canvas units."""
-    import io
-    from PIL import Image
-    im = Image.open(FROG_DIR / f"{name}.png")
-    w, h = im.size
-    small = im.resize((round(w * FROG_EMBED), round(h * FROG_EMBED)), Image.LANCZOS)
-    buf = io.BytesIO()
-    small.save(buf, "PNG", optimize=True)
-    return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode(), w * FROG_SCALE, h * FROG_SCALE
+    """The cut-out as a PNG data URI, with its size in canvas units. The embedded copy is
+    the ready-made <name>-small.png, so drawing needs no image library."""
+    import struct
+    w, h = struct.unpack(">II", (FROG_DIR / f"{name}.png").read_bytes()[16:24])   # PNG header size
+    small = (FROG_DIR / f"{name}-small.png").read_bytes()
+    return "data:image/png;base64," + base64.b64encode(small).decode(), w * FROG_SCALE, h * FROG_SCALE
 
 
 def _frog_art(name: str) -> str:

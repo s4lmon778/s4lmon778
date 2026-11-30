@@ -4,7 +4,8 @@
 
 The drawing is three frogs side by side on white. The white that touches the edge of
 each frog's box becomes transparent; white inside the outline (the throat stripes, the
-belly) stays. Each cut-out is saved at half the drawing's size in assets/frogs/.
+belly) stays. Each cut-out is saved at half the drawing's size in assets/frogs/, plus a
+quarter-size <name>-small.png that the floor tiles embed.
 """
 import sys
 from pathlib import Path
@@ -54,6 +55,9 @@ def main(src: str) -> None:
         frog = cut(im, box)
         frog = frog.resize((frog.width // 2, frog.height // 2), Image.LANCZOS)
         frog.save(OUT / f"{name}.png", optimize=True)
+        # the copy embedded in the floor tiles: half again, still ~2x on a retina screen
+        frog.resize((round(frog.width * .5), round(frog.height * .5)), Image.LANCZOS).save(
+            OUT / f"{name}-small.png", optimize=True)
         print(name, box, frog.size)
 
 
