@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="652" height="84" viewBox="0 0 652 84" role="img" aria-labelledby="title desc">
+  <title id="title">SpeedGate</title>
+  <desc id="desc">Resumable browser-to-browser transfers.</desc>
+  <defs><linearGradient id="card" x2="1" y2="1"><stop stop-color="#101725"/><stop offset="1" stop-color="#171428"/></linearGradient></defs>
+  <rect x=".5" y="3.5" width="651" height="73" rx="11" fill="url(#card)" stroke="#a99bce" stroke-opacity=".12"/>
+  <image x="15" y="17" width="46" height="46" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5NiA5NiIgZmlsbD0ibm9uZSI+PHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjQiIGZpbGw9IiMxMDFjMmMiLz48cmVjdCB4PSIyNCIgeT0iMjQiIHdpZHRoPSIyMSIgaGVpZ2h0PSIyMSIgcng9IjUiIGZpbGw9IiM2NmJkZmYiLz48cmVjdCB4PSI1MSIgeT0iMjQiIHdpZHRoPSIyMSIgaGVpZ2h0PSIyMSIgcng9IjUiIGZpbGw9IiMzZjg1YmIiLz48cmVjdCB4PSIyNCIgeT0iNTEiIHdpZHRoPSIyMSIgaGVpZ2h0PSIyMSIgcng9IjUiIGZpbGw9IiMyMzQ3NjUiLz48cmVjdCB4PSI1MSIgeT0iNTEiIHdpZHRoPSIyMSIgaGVpZ2h0PSIyMSIgcng9IjUiIGZpbGw9IiM2NmJkZmYiLz48L3N2Zz4K"/>
+  <text x="77" y="32" fill="#f1ecfa" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500">SpeedGate</text>
+  <text x="77" y="57" fill="#a9acc3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="16">Resumable browser-to-browser transfers.</text>
+  <path d="M608 47L624 31M612 31h12v12" fill="none" stroke="#91d9ce" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

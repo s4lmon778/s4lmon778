@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="652" height="84" viewBox="0 0 652 84" role="img" aria-labelledby="title desc">
+  <title id="title">JARofDreams</title>
+  <desc id="desc">Explore a globe. Keep notes for every place.</desc>
+  <defs><linearGradient id="card" x2="1" y2="1"><stop stop-color="#101725"/><stop offset="1" stop-color="#171428"/></linearGradient></defs>
+  <rect x=".5" y="3.5" width="651" height="73" rx="11" fill="url(#card)" stroke="#a99bce" stroke-opacity=".12"/>
+  <image x="15" y="17" width="46" height="46" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iI0VDRURFOCIvPjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzE3MjEyQiIgc3Ryb2tlLXdpZHRoPSIxLjgiPjxyZWN0IHg9IjEwLjUiIHk9IjMuNSIgd2lkdGg9IjExIiBoZWlnaHQ9IjMuNSIgcng9IjEiIGZpbGw9IiMxNzIxMkIiLz48cGF0aCBkPSJNOC41IDkuNWgxNWwyIDR2MTNhMi41IDIuNSAwIDAgMS0yLjUgMi41SDlhMi41IDIuNSAwIDAgMS0yLjUtMi41di0xM3oiLz48L2c+PGNpcmNsZSBjeD0iMTYiIGN5PSIyMCIgcj0iNSIgZmlsbD0iI0ZGNEYxQSIvPjwvc3ZnPgo="/>
+  <text x="77" y="32" fill="#f1ecfa" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="21" font-weight="500">JARofDreams</text>
+  <text x="77" y="57" fill="#a9acc3" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="16">Explore a globe. Keep notes for every place.</text>
+  <path d="M608 47L624 31M612 31h12v12" fill="none" stroke="#b9a0e9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
