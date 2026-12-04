@@ -18,6 +18,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import luopan  # noqa: E402
+import activity_chart  # noqa: E402
 
 USER = "s4lmon778"
 DAYS = 90
@@ -71,6 +72,11 @@ def main() -> None:
         # file CDN has never cached (it ignores query strings); root copies stay for old links
         write(out / version / f"{name}.svg", svg)
         write(out / f"{name}.svg", svg)
+    # A separate filename avoids stale design caches while retaining every old
+    # clock/floor address and the legacy sparkline for existing README embeds.
+    detailed_spark = activity_chart.render(days)
+    write(out / version / "spark-depth.svg", detailed_spark)
+    write(out / "spark-depth.svg", detailed_spark)
     print(f"wrote tiles to {out} at {t:%Y-%m-%d %H:%M:%S %Z}, {sum(d['count'] for d in days)} public contributions / {len(days)} days")
 
 
