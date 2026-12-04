@@ -1,4 +1,4 @@
-<div>
+<div align="right">
 <img src="assets/banner.svg?v=11" alt="s4lmon778 — an ASCII salmon and Mobius ribbon" width="100%" align="top" /><br>
 <picture><source media="(max-width: 750px), (min-width: 768px) and (max-width: 1100px)" srcset="https://s4lmon778.vercel.app/api/clock?wide=1" width="100%"><img src="https://s4lmon778.vercel.app/api/clock" alt="罗盘 clock in Pacific time" width="45%" align="left" /></picture><picture><source media="(max-width: 750px), (min-width: 768px) and (max-width: 1100px)" srcset="https://raw.githubusercontent.com/s4lmon778/s4lmon778/clock/89d29ddc/spark-depth.svg" width="100%"><img src="https://raw.githubusercontent.com/s4lmon778/s4lmon778/clock/89d29ddc/spark-depth.svg" alt="90 days of public GitHub activity" width="52%" align="top" /></picture><br>
 <a href="https://github.com/stablyai/orca"><picture><source media="(max-width: 750px), (min-width: 768px) and (max-width: 1100px)" srcset="assets/orca-contributor.svg?v=c0e4f356" width="100%"><img src="assets/orca-contributor.svg?v=c0e4f356" alt="Contributor to Orca · 135k+ GitHub stars" width="52%" align="top" /></picture></a><br>
@@ -6,6 +6,7 @@
 <a href="https://www.linkedin.com/in/chen778"><picture><source media="(max-width: 750px), (min-width: 768px) and (max-width: 1100px)" srcset="assets/contact-linkedin.svg?v=188b471f" width="50%"><img src="assets/contact-linkedin.svg?v=188b471f" alt="LinkedIn · chen778" width="26%" align="top" /></picture></a><a href="https://ucsd.joinhandshake.com/profiles/uwu7a3"><picture><source media="(max-width: 750px), (min-width: 768px) and (max-width: 1100px)" srcset="assets/contact-handshake.svg?v=79eb3af3" width="50%"><img src="assets/contact-handshake.svg?v=79eb3af3" alt="Handshake · UCSD profile" width="26%" align="top" /></picture></a><br>
 <a href="https://music.apple.com/us/album/limb-by-limb/347270201?i=347270241"><picture><source media="(max-width: 750px), (min-width: 768px) and (max-width: 1100px)" srcset="assets/music-limb-by-limb.svg?v=b78cfc2b" width="100%"><img src="assets/music-limb-by-limb.svg?v=b78cfc2b" alt="Limb by Limb — Cutty Ranks" width="52%" align="top" /></picture></a><br>
 <img src="assets/spacer.svg?v=190e6c91" alt="" width="100%" />
+<div align="left">
 <details>
 <summary><sub>Full toolbox</sub></summary>
 <img src="assets/toolbox-1.svg?v=0e275cc7" alt="LANGUAGES &amp; FORMATS: Python, TypeScript, JavaScript, Rust, SQL, HTML, CSS, PowerShell, Batch, Markdown, JSON, YAML, SVG" width="100%" align="top" /><br>
@@ -14,5 +15,6 @@
 <img src="assets/toolbox-4.svg?v=73df3e66" alt="BUILD, TEST &amp; SHIP: Git, GitHub, GitHub CLI, GitHub Actions, Node.js, npm, Bun, pnpm, uv, Playwright, Vitest, Testing Library, unittest, ESLint, Prettier, Oxlint, CodeQL, Dependabot" width="100%" align="top" /><br>
 <img src="assets/toolbox-5.svg?v=fa330483" alt="EDITORS &amp; AI COMPANIONS: VS Code, Codex, Claude Code, ChatGPT, DeepSeek, Muse Spark" width="100%" align="top" />
 </details>
+</div>
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/s4lmon778/s4lmon778/clock/89d29ddc/floor.svg"><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/s4lmon778/s4lmon778/clock/89d29ddc/floor-light.svg"><img src="https://raw.githubusercontent.com/s4lmon778/s4lmon778/clock/89d29ddc/floor.svg" alt="" width="100%" align="top" /></picture>
 </div>
