@@ -34,8 +34,8 @@ def render(days: list[dict]) -> str:
     counts = [max(0, int(day['count'])) for day in days]
     total, active, peak = sum(counts), sum(value > 0 for value in counts), max(counts, default=0)
     n = len(days)
-    # the figures take the top 30% (to y = 44), the chart and its dates the other 70%
-    x0, x1, top, floor = 2, WIDTH - 2, 50, 113
+    # the figures take the top 20% (to y = 30), the chart and its dates the other 80%
+    x0, x1, top, floor = 2, WIDTH - 2, 40, 115
     x = lambda i: x0 + (x1-x0)*i/max(1, n-1)
     y = lambda value: floor - value/max(1, peak)*(floor-top)
     points = [(x(i), y(value)) for i, value in enumerate(counts)]
@@ -51,9 +51,9 @@ def render(days: list[dict]) -> str:
             stamp = date.fromisoformat(day['date'])
             if stamp.day == 1 and 66 < x(i) < WIDTH-66:
                 guides.append(f'<line x1="{x(i):.2f}" x2="{x(i):.2f}" y1="{top}" y2="{floor}" stroke="#c0b3df" stroke-opacity=".09" stroke-dasharray="2 5"/>')
-                labels.append(f'<text x="{x(i):.2f}" y="141" text-anchor="middle">{stamp:%b}</text>')
+                labels.append(f'<text x="{x(i):.2f}" y="143" text-anchor="middle">{stamp:%b}</text>')
         first, last = (date.fromisoformat(days[i]['date']) for i in (0,-1))
-        labels.extend([f'<text x="1" y="141">{first:%b} {first.day}</text>', f'<text x="{WIDTH - 1}" y="141" text-anchor="end">{last:%b} {last.day}</text>'])
+        labels.extend([f'<text x="1" y="143">{first:%b} {first.day}</text>', f'<text x="{WIDTH - 1}" y="143" text-anchor="end">{last:%b} {last.day}</text>'])
     markers = []
     selected = []
     for i in sorted(range(n), key=lambda i: counts[i], reverse=True):
@@ -69,7 +69,7 @@ def render(days: list[dict]) -> str:
     cell_w = max(1, (x1-x0)/max(1,n)-2)
     for i, value in enumerate(counts):
         height = 2 + (value/max(1,peak))**.5*7
-        rhythm.append(f'<rect x="{x0+i*(x1-x0)/max(1,n):.2f}" y="{126-height:.2f}" width="{cell_w:.2f}" height="{height:.2f}" rx="1" fill="url(#rhythm)" opacity="{.12 if value == 0 else .38+.6*(value/max(1,peak))**.5:.2f}"/>')
+        rhythm.append(f'<rect x="{x0+i*(x1-x0)/max(1,n):.2f}" y="{128-height:.2f}" width="{cell_w:.2f}" height="{height:.2f}" rx="1" fill="url(#rhythm)" opacity="{.12 if value == 0 else .38+.6*(value/max(1,peak))**.5:.2f}"/>')
     title = f'{total} public contributions over {n} days; {active} active days; peak {peak} contributions in a day'
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{HEIGHT}" viewBox="0 0 {WIDTH} {HEIGHT}" role="img" aria-labelledby="title desc">
 <title id="title">{escape(title)}</title>
@@ -79,9 +79,9 @@ def render(days: list[dict]) -> str:
 <linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b1a6ed" stop-opacity=".34"/><stop offset=".65" stop-color="#82cec9" stop-opacity=".13"/><stop offset="1" stop-color="#82cec9" stop-opacity=".025"/></linearGradient>
 <linearGradient id="rhythm"><stop stop-color="#8edbd0"/><stop offset="1" stop-color="#bea3e8"/></linearGradient>
 </defs>
-<g font-family="ui-monospace,Consolas,monospace" fill="#a3a8c2" font-size="11" letter-spacing="1.3"><text x="1" y="10">PUBLIC ACTIVITY</text><text x="{WIDTH - 1}" y="10" text-anchor="end">{n} DAYS</text></g>
-<text x="0" y="37" fill="#edeafa" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="27" font-weight="500">{total}<tspan dx="8" fill="#a9acc3" font-size="14" font-weight="400">contributions</tspan></text>
-<text x="{WIDTH - 1}" y="36" text-anchor="end" fill="#b4adc8" font-family="ui-monospace,Consolas,monospace" font-size="12">{active} active days · peak {peak}</text>
+<g font-family="ui-monospace,Consolas,monospace" fill="#a3a8c2" font-size="11" letter-spacing="1.3"><text x="{WIDTH - 1}" y="10" text-anchor="end">PUBLIC ACTIVITY · {n} DAYS</text></g>
+<text x="0" y="27" fill="#edeafa" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif" font-size="27" font-weight="500">{total}<tspan dx="8" fill="#a9acc3" font-size="14" font-weight="400">contributions</tspan></text>
+<text x="{WIDTH - 1}" y="27" text-anchor="end" fill="#b4adc8" font-family="ui-monospace,Consolas,monospace" font-size="12">{active} active days · peak {peak}</text>
 {''.join(guides)}
 <path d="{area}" fill="url(#area)"/>
 <path d="{line}" fill="none" stroke="url(#line)" stroke-width="6" stroke-opacity=".08" stroke-linecap="round" stroke-linejoin="round"/>
