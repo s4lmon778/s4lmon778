@@ -359,7 +359,7 @@ def _floor(w: float, h: float, pal: dict = FLOOR_DARK) -> str:
 # The brown toad also puffs out its striped throat now and then.
 
 FROG_DIR = ASSETS / "frogs"
-FROG_SCALE = 0.175    # canvas units per pixel of the cut-outs in assets/frogs
+FROG_SCALE = 0.21   # canvas units per pixel of the cut-outs in assets/frogs
 TOADS = [("green", 11), ("brown", 23), ("tan", 37)]  # name, seed for its hopping habits
 BREATH = {"green": 2.9, "brown": 3.4, "tan": 2.5}    # seconds per breath
 # brown toad's throat, in cut-out pixels: the outline of the striped sac, and the point
