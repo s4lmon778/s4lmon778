@@ -846,7 +846,7 @@ def _code_version() -> str:
     import hashlib
     here = Path(__file__).resolve().parent
     digest = hashlib.sha1()
-    for name in ("luopan.py", "toolbox.py"):
+    for name in ("luopan.py", "toolbox.py", "activity_chart.py"):
         digest.update((here / name).read_bytes().replace(b"\r\n", b"\n"))
     for png in sorted(FROG_DIR.glob("*.png")):     # the frogs are drawn into the floor tiles
         digest.update(png.read_bytes())
